@@ -46,12 +46,22 @@ class SidebarLinkTest {
 
         rule.jenkins.getActions().add(new LinkAction("http://test.com/test", "Test Link", "test.gif"));
 
-        // Verify link appears on main page
+        // Verify link appears on main page without target attribute by default
         HtmlAnchor link = wc.goTo("").getAnchorByText("Test Link");
         assertNotNull(link, "link missing on main page");
         assertEquals("http://test.com/test", link.getHrefAttribute(), "main page href");
+        assertEquals("", link.getTargetAttribute(), "default target should be empty");
 
-        // Create view and verify link appears on other view tabs too
+        // Verify link with newWindow=true renders target="_blank" and rel="noopener noreferrer"
+        LinkAction newWindowLink = new LinkAction("http://test.com/tab", "New Tab Link", "test.gif");
+        newWindowLink.setNewWindow(true);
+        rule.jenkins.getActions().add(newWindowLink);
+        HtmlAnchor tabLink = wc.goTo("").getAnchorByText("New Tab Link");
+        assertEquals("http://test.com/tab", tabLink.getHrefAttribute(), "tab link href");
+        assertEquals("_blank", tabLink.getTargetAttribute(), "tab link target");
+        assertEquals("noopener noreferrer", tabLink.getRelAttribute(), "tab link rel");
+
+        // Create view and verify both links appear on other view tabs too
         HtmlForm form = wc.goTo("newView").getFormByName("createItem");
         form.getInputByName("name").setValue("test-view");
         form.getInputByValue("hudson.model.ListView").setChecked(true);
@@ -59,6 +69,9 @@ class SidebarLinkTest {
         link = wc.goTo("view/test-view/").getAnchorByText("Test Link");
         assertNotNull(link, "link missing on view page");
         assertEquals("http://test.com/test", link.getHrefAttribute(), "view page href");
+        tabLink = wc.goTo("view/test-view/").getAnchorByText("New Tab Link");
+        assertEquals("_blank", tabLink.getTargetAttribute(), "view tab link target");
+        assertEquals("noopener noreferrer", tabLink.getRelAttribute(), "view tab link rel");
     }
 
 }

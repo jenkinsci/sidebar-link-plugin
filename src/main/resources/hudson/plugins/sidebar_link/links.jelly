@@ -19,6 +19,9 @@
                            checkUrl="${rootURL}/descriptorByName/hudson.plugins.sidebar_link.SidebarLinkPlugin/checkLinkIcon"
                            checkDependsOn="" />
             </f:entry>
+            <f:entry title="${%Open in new window}">
+                <f:checkbox name="newWindow" checked="${link.newWindow}"/>
+            </f:entry>
             <f:entry>
                 <f:repeatableDeleteButton/>
             </f:entry>
