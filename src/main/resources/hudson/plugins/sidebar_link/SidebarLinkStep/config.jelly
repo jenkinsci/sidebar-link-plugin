@@ -1,0 +1,12 @@
+<?jelly escape-by-default='true'?>
+<j:jelly xmlns:j="jelly:core" xmlns:f="/lib/form">
+    <f:entry title="${%Link URL}" field="urlName" help="/plugin/sidebar-link/help-url.html">
+        <f:textbox/>
+    </f:entry>
+    <f:entry title="${%Link Text}" field="displayName">
+        <f:textbox/>
+    </f:entry>
+    <f:entry title="${%Link Icon}" field="iconFileName" help="/plugin/sidebar-link/help-icon.html">
+        <f:textbox/>
+    </f:entry>
+</j:jelly>
