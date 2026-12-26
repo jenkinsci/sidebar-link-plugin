@@ -35,6 +35,7 @@ import org.kohsuke.accmod.Restricted;
 import org.kohsuke.accmod.restrictions.NoExternalUse;
 import org.kohsuke.stapler.Ancestor;
 import org.kohsuke.stapler.DataBoundConstructor;
+import org.kohsuke.stapler.DataBoundSetter;
 import org.kohsuke.stapler.Stapler;
 import org.kohsuke.stapler.StaplerRequest;
 
@@ -48,6 +49,7 @@ public class LinkAction implements Action {
     public final  static String DEFAULT_ICON_NAME = "icon-help icon-md";
 
     private final String url, text, icon;
+    private boolean newWindow;
 
     /**
      * Caches the fact that the URL is safe or not.
@@ -85,6 +87,15 @@ public class LinkAction implements Action {
 
     public String getIconFileName() {
         return icon;
+    }
+
+    public boolean isNewWindow() {
+        return newWindow;
+    }
+
+    @DataBoundSetter
+    public void setNewWindow(boolean newWindow) {
+        this.newWindow = newWindow;
     }
 
     @Restricted(NoExternalUse.class)
@@ -126,11 +137,12 @@ public class LinkAction implements Action {
         LinkAction c = (LinkAction) o;
         return text.equals(c.text)
                 && icon.equals(c.icon)
-                && url.equals(c.url);
+                && url.equals(c.url)
+                && newWindow == c.newWindow;
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(text, icon, url);
+        return Objects.hash(text, icon, url, newWindow);
     }
 }

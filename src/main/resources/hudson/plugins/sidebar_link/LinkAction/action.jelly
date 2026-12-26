@@ -1,0 +1,13 @@
+<?jelly escape-by-default='true'?>
+<j:jelly xmlns:j="jelly:core" xmlns:l="/lib/layout">
+  <j:if test="${action.iconFileName != null}">
+    <j:choose>
+      <j:when test="${action.newWindow}">
+        <l:task icon="${action.iconFileName}" title="${action.displayName}" href="${h.getActionUrl(it.url, action)}" contextMenu="${h.isContextMenuVisible(action)}" target="_blank" rel="noopener noreferrer"/>
+      </j:when>
+      <j:otherwise>
+        <l:task icon="${action.iconFileName}" title="${action.displayName}" href="${h.getActionUrl(it.url, action)}" contextMenu="${h.isContextMenuVisible(action)}"/>
+      </j:otherwise>
+    </j:choose>
+  </j:if>
+</j:jelly>
