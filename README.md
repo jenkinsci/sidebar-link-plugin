@@ -43,10 +43,10 @@ jenkins:
         name: example-node-name
         nodeProperties:
           - nodeLinks:
-            links:
-            - displayName: "EXAMPLE"
-              iconFileName: "symbol-link"
-              urlName: "https://example.com"
+              links:
+              - displayName: "EXAMPLE"
+                iconFileName: "symbol-link"
+                urlName: "https://example.com"
 ```
 ### Folder Links
 
@@ -56,18 +56,19 @@ jenkins:
 ```
 
 #### JCasC
+**NOTE: ** Requires [Job DSL Plugin](https://plugins.jenkins.io/job-dsl/)
 ```yaml
-items:
-  items:
-    - topLevelItem:
-        folder:
-          name: "example-folder"
-          properties:
-            - sidebarLinks:
-                links:
-                  - displayName: "EXAMPLE"
-                    iconFileName: "symbol-link"
-                    urlName: "https://example.com"
+jobs:
+  - script: |
+      folder('Example Folde') {
+        properties {
+          sidebarLinks {
+            displayName('Example')
+            urlName('https://example.com')
+            iconFileName('symbol-link')
+          }
+        }
+      }
 ```
 
 ### Job Links
@@ -86,7 +87,7 @@ items:
         properties:
           - sidebarLinks:
               links:
-                - displayName: "EXAMPLE"
+              - displayName: "EXAMPLE"
                 iconFileName: "symbol-link"
                 urlName: "https://example.com"
 ```
