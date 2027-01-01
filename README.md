@@ -107,7 +107,7 @@ If the icon name is prefixed with "symbol-", a [Jenkins Symbol](https://www.jenk
 
 If just a file name (like "abc.gif") is provided, it will be interpreted as a file name inside JENKINS_HOME/images/24x24. This is useful for using one of the stock images.
 
-If an absolute file name that starts from '/' is returned (like "/plugin/foo/abc.gif"), then it will be interpreted as a path from the context root of Jenkins. This is useful to pick up image files from a plugin.
+If an absolute file name that starts from '/' is provided (like "/plugin/foo/abc.gif"), then it will be interpreted as a path from the context root of Jenkins. This is useful to pick up image files from a plugin.
 
 Finally, if not provided (`null` or blank), a the default help icon will be used.
 
